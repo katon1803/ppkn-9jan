@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas PPKN - Katon Dian Candra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        /* Card Effects */
+        .card-custom {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom-width: 4px;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Welcome Overlay */
+        #welcome-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #be123c 0%, #991b1b 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            color: white;
+            transition: opacity 0.8s ease;
+        }
+
+        .btn-start {
+            background: white;
+            color: #be123c;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .btn-start:hover {
+            transform: scale(1.05);
+            background: #f1f5f9;
+        }
+
+        #music-control {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .school-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+            background: white;
+            border-radius: 12px;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 overflow-x-hidden">
+
+    <!-- Welcome Screen -->
+    <div id="welcome-overlay">
+        <i class="fa-solid fa-flag text-6xl mb-6 animate-bounce"></i>
+        <h1 class="text-3xl font-bold mb-2 text-center px-4">Tugas PPKN: Lembaga Negara</h1>
+        <p class="mb-8 opacity-90 text-center px-4">Katon Dian Candra | Teladan'67</p>
+        <button onclick="startApp()" class="btn-start">
+            <i class="fa-solid fa-play mr-2"></i> Buka Tugas & Putar Musik
+        </button>
+    </div>
+
+    <!-- Audio Element dengan Link Online Dropbox (Direct) -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.dropbox.com/scl/fi/c4llzu9pkk7flsp2prngr/Cokelat-Bendera-Lyric-Video.mp3?rlkey=38bokpybpgkibieacgenv0oa0&st=2ficrify&dl=1" type="audio/mp3">
+    </audio>
+
+    <!-- Music Control UI -->
+    <div id="music-control" onclick="toggleMusic()" class="bg-red-600 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center">
+        <i id="music-icon" class="fa-solid fa-pause text-xl"></i>
+    </div>
+
+    <!-- Header Section -->
+    <header class="relative bg-red-700 text-white py-16 px-6 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute top-0 left-0 w-full h-1/2 bg-white"></div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto relative z-10 flex flex-col md:flex-row items-center gap-8">
+            <!-- Logo Sekolah SMAN 1 Yogyakarta -->
+            <img src="https://upload.wikimedia.org/wikipedia/id/3/3b/SMA_Negeri_1_Teladan_Yogyakarta_logo.png" alt="Logo SMAN 1 Yogyakarta" class="school-logo">
+            
+            <div class="text-center md:text-left">
+                <div class="inline-block bg-white/20 backdrop-blur-md px-4 py-1 rounded-full text-sm mb-4 border border-white/30">
+                    <i class="fa-solid fa-graduation-cap mr-2"></i> SMAN 1 Yogyakarta • Teladan 67
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold mb-4 tracking-tight">Peranan Lembaga Tinggi Negara</h1>
+                <p class="text-red-50 text-lg md:text-xl max-w-2xl opacity-90">
+                    Membangun Kesejahteraan Rakyat dalam Bingkai Kesatuan Republik Indonesia.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Identitas Bar -->
+    <div class="bg-white border-b border-slate-200 py-4 px-6 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-center gap-4 md:gap-8 text-sm font-semibold">
+            <span class="flex items-center text-slate-700"><i class="fa-solid fa-user text-red-600 mr-2"></i> Katon Dian Candra</span>
+            <span class="flex items-center text-slate-700"><i class="fa-solid fa-door-open text-red-600 mr-2"></i> Kelas XII FL2</span>
+            <span class="flex items-center text-slate-700"><i class="fa-solid fa-hashtag text-red-600 mr-2"></i> Absen 20</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+            
+            <!-- MPR (Red Theme) -->
+            <section class="card-custom bg-white p-8 rounded-2xl shadow-sm border-red-500 flex flex-col h-full">
+                <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-landmark text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-1">1. MPR</h2>
+                <p class="text-xs font-bold text-red-600 uppercase mb-4 tracking-widest">Lembaga Legislatif</p>
+                <ul class="space-y-3 flex-grow text-slate-700 text-sm">
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-red-500"></i> Menjamin hak rakyat melalui penetapan UUD 1945.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-red-500"></i> Melantik dan memiliki wewenang mengawasi Presiden.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-red-500"></i> Menjaga stabilitas politik nasional demi ekonomi.</li>
+                </ul>
+            </section>
+
+            <!-- DPR (Blue Theme) -->
+            <section class="card-custom bg-white p-8 rounded-2xl shadow-sm border-blue-500 flex flex-col h-full">
+                <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-users-line text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-1">2. DPR</h2>
+                <p class="text-xs font-bold text-blue-600 uppercase mb-4 tracking-widest">Lembaga Legislatif</p>
+                <ul class="space-y-3 flex-grow text-slate-700 text-sm">
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-blue-500"></i> Membuat UU yang berfokus pada kepentingan rakyat.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-blue-500"></i> Fungsi Anggaran: Membahas dana pendidikan & kesehatan.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-blue-500"></i> Mengawasi jalannya program kerja pemerintah.</li>
+                </ul>
+            </section>
+
+            <!-- DPD (Green Theme) -->
+            <section class="card-custom bg-white p-8 rounded-2xl shadow-sm border-emerald-500 flex flex-col h-full">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-map-location-dot text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-1">3. DPD</h2>
+                <p class="text-xs font-bold text-emerald-600 uppercase mb-4 tracking-widest">Lembaga Legislatif</p>
+                <ul class="space-y-3 flex-grow text-slate-700 text-sm">
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-emerald-500"></i> Memperjuangkan aspirasi daerah terpencil.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-emerald-500"></i> Membahas otonomi & perimbangan dana daerah.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-emerald-500"></i> Mengawasi pembangunan di tingkat daerah.</li>
+                </ul>
+            </section>
+
+            <!-- Presiden (Amber Theme) -->
+            <section class="card-custom bg-white p-8 rounded-2xl shadow-sm border-amber-500 flex flex-col h-full">
+                <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-user-tie text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-1">4. Presiden</h2>
+                <p class="text-xs font-bold text-amber-600 uppercase mb-4 tracking-widest">Lembaga Eksekutif</p>
+                <ul class="space-y-3 flex-grow text-slate-700 text-sm">
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-amber-500"></i> Pelaksana utama kebijakan & pembangunan nasional.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-amber-500"></i> Menjaga stabilitas harga & membuka lapangan kerja.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-amber-500"></i> Menyediakan pelayanan publik yang inklusif.</li>
+                </ul>
+            </section>
+
+            <!-- MA (Indigo Theme) -->
+            <section class="card-custom bg-white p-8 rounded-2xl shadow-sm border-indigo-500 flex flex-col h-full">
+                <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-scale-balanced text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-1">5. MA</h2>
+                <p class="text-xs font-bold text-indigo-600 uppercase mb-4 tracking-widest">Lembaga Yudikatif</p>
+                <ul class="space-y-3 flex-grow text-slate-700 text-sm">
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-indigo-500"></i> Menegakkan hukum yang adil & jujur bagi rakyat.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-indigo-500"></i> Memberikan kepastian hukum nasional.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-indigo-500"></i> Mengawasi jalannya peradilan di bawahnya.</li>
+                </ul>
+            </section>
+
+            <!-- MK (Purple Theme) -->
+            <section class="card-custom bg-white p-8 rounded-2xl shadow-sm border-purple-500 flex flex-col h-full">
+                <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-1">6. MK</h2>
+                <p class="text-xs font-bold text-purple-600 uppercase mb-4 tracking-widest">Lembaga Yudikatif</p>
+                <ul class="space-y-3 flex-grow text-slate-700 text-sm">
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-purple-500"></i> Menjaga hak dasar rakyat dari UU yang melanggar.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-purple-500"></i> Menguji UU agar selaras dengan konstitusi.</li>
+                    <li class="flex items-start"><i class="fa-solid fa-check mt-1 mr-3 text-purple-500"></i> Melindungi hak konstitusional warga negara.</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- Conclusion Section -->
+        <section class="bg-indigo-900 text-white rounded-3xl p-10 md:p-14 shadow-2xl relative overflow-hidden text-center">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-20 -mt-20"></div>
+            
+            <div class="relative z-10 max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-8">Kesimpulan & Sinergi Lembaga Negara</h2>
+                <p class="text-indigo-100 leading-relaxed text-lg mb-10 italic">
+                    "Kekuasaan negara yang terbagi dalam Legislatif, Eksekutif, dan Yudikatif bukanlah untuk memisahkan, melainkan untuk menciptakan sistem kerja sama yang harmonis demi mewujudkan keadilan, kepastian hukum, dan kesejahteraan bagi seluruh rakyat Indonesia."
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="px-5 py-2 bg-white/10 rounded-full text-sm font-semibold border border-white/20">#SMAN1Yogyakarta</span>
+                    <span class="px-5 py-2 bg-white/10 rounded-full text-sm font-semibold border border-white/20">#IndonesiaMaju</span>
+                    <span class="px-5 py-2 bg-white/10 rounded-full text-sm font-semibold border border-white/20">#NKRI</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-red-800 text-white py-12 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h3 class="text-xl font-bold mb-1">SMAN 1 Yogyakarta</h3>
+                <p class="opacity-80 text-sm italic">Teladan 67</p>
+            </div>
+            <div class="text-center md:text-right">
+                <p class="font-bold">Katon Dian Candra</p>
+                <p class="text-xs opacity-70">© 2026 Tugas Pendidikan Pancasila</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const icon = document.getElementById('music-icon');
+        const overlay = document.getElementById('welcome-overlay');
+        let isPlaying = false;
+
+        function startApp() {
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 800);
+
+            // Play music from the link
+            audio.play().catch(err => {
+                console.log("Audio play failed. Check the link or browser permissions:", err);
+            });
+            isPlaying = true;
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                audio.pause();
+                icon.classList.replace('fa-pause', 'fa-play');
+            } else {
+                audio.play();
+                icon.classList.replace('fa-play', 'fa-pause');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        window.onload = () => {
+            document.body.style.overflow = 'hidden';
+        }
+    </script>
+
+</body>
+</html>
